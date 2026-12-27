@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediction History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            /* ✅ Add your background image here */
+            background: url("{{ url_for('static', filename='images/background (1).jpg') }}") no-repeat center center fixed;
+            background-size: cover;
+            font-family: Arial, sans-serif;
+            color: #fff; /* light text for contrast */
+        }
+
+        h1, a {
+            color: #fff;
+        }
+
+        table {
+            width: 95%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background: rgba(0, 0, 0, 0.6); /* semi-transparent table bg */
+        }
+        th, td {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+            color: #fff;
+        }
+        th {
+            background: rgba(76,175,80,0.9);
+        }
+        img.thumb {
+            width: 80px;
+            height: auto;
+            border-radius: 6px;
+        }
+        a {
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Prediction History</h1>
+    <p><a href="{{ url_for('index') }}">← Back to New Prediction</a></p>
+
+    {% if rows %}
+    <table>
+        <thead>
+        <tr>
+            <th>Date</th>
+            <th>Crop</th>
+            <th>Stress</th>
+            <th>Confidence (%)</th>
+            <th>Drought Level</th>
+            <th>Input Image</th>
+            <th>Annotated Image</th>
+            <th>Irrigation Suggestion</th>
+            <th>Soil Card</th>
+            <th>Drought Severity</th>
+            <th>Water Saving Tips</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for r in rows %}
+        <tr>
+            <td>{{ r[11] }}</td>
+            <td>{{ r[1] }}</td>
+            <td>{{ r[2] }}</td>
+            <td>{{ "%.1f"|format(r[3]) }}</td>
+            <td>{{ r[4] }}</td>
+            <td><img class="thumb" src="{{ url_for('static', filename=r[5]) }}" alt="input"></td>
+            <td><img class="thumb" src="{{ url_for('static', filename=r[6]) }}" alt="output"></td>
+            <td>{{ r[7] or '-' }}</td>
+            <td>{{ r[8] or '-' }}</td>
+            <td>{{ r[9] or '-' }}</td>
+            <td>{{ r[10] or '-' }}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>No history available yet.</p>
+    {% endif %}
+</body>
+</html>

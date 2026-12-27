@@ -1,0 +1,22 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+
+# VS Code
+.vscode/
+
+# Generated database and user messages
+**/predictions.db
+**/contact_messages.txt
+
+# Temporary files
+*.log
+.ipynb_checkpoints/

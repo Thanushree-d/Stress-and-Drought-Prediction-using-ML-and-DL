@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About - AgroAI</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: url("{{ url_for('static', filename='images/background (3).jpg') }}")
+                 no-repeat center center fixed;
+            background-size: cover;
+            color: #333;
+        }
+
+        .about-container {
+            max-width: 800px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #4CAF50;
+        }
+
+        p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .team-section {
+            margin-top: 30px;
+        }
+
+        .back-btn {
+            display: block;
+            margin: 20px auto 0;
+            text-align: center;
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            width: fit-content;
+        }
+
+        .back-btn:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="about-container">
+        <h1>About AgroAI</h1>
+        <p>
+            AgroAI is a smart agriculture solution designed to help farmers and researchers
+            detect plant diseases and drought stress at an early stage. By using machine learning
+            and deep learning techniques, AgroAI analyzes leaf images, crop parameters, and
+            environmental data to provide accurate predictions.
+        </p>
+
+        <p>
+            Our mission is to support sustainable farming by reducing crop losses, improving yield,
+            and recommending actionable solutions such as pesticides, fertilizers, and
+            alternative practices.
+        </p>
+
+        <div class="team-section">
+            <h2>Our Team</h2>
+            <p>
+                AgroAI was developed by a passionate group of students and developers focused
+                on agriculture, technology, and AI innovation.
+            </p>
+        </div>
+
+        <a href="/" class="back-btn">⬅ Back to Home</a>
+    </div>
+</body>
+</html>
